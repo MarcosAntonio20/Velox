@@ -1,5 +1,5 @@
-import { Clock, LayoutGrid, Mail, Phone, Search, ShoppingCart, User } from 'lucide-react';
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { Clock, Mail, Menu, Phone, Search, ShoppingCart, User, X } from 'lucide-react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
@@ -20,7 +20,6 @@ interface FooterLink {
 }
 
 const CATEGORY_LINKS: NavigationLink[] = [
-  { label: 'Home', to: '/', end: true },
   { label: 'Mouses', to: '/busca?q=mouses' },
   { label: 'Teclados', to: '/busca?q=teclados' },
   { label: 'Monitores', to: '/busca?q=monitores' },
@@ -62,6 +61,45 @@ export function StoreLayout({ children }: StoreLayoutProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const [searchTerm, setSearchTerm] = useState<string>('');
+
+  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  // Fecha o menu de categorias ao trocar de página.
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.pathname, location.search]);
+
+  // Fecha o menu ao clicar fora dele ou ao apertar Esc.
+  useEffect(() => {
+    if (!isMenuOpen) {
+      return undefined;
+    }
+
+    const handleMouseDown = (event: MouseEvent): void => {
+      if (
+        menuRef.current &&
+        event.target instanceof Node &&
+        !menuRef.current.contains(event.target)
+      ) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleMouseDown);
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('mousedown', handleMouseDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isMenuOpen]);
 
   // Mantém o campo de busca sincronizado com o parâmetro `q` quando estamos na página de busca.
   useEffect(() => {
@@ -150,33 +188,48 @@ export function StoreLayout({ children }: StoreLayoutProps) {
           ------------------------------------------------------------------ */}
       <nav className="store-nav" aria-label="Categorias">
         <div className="container store-nav__inner">
-          <Link className="store-nav__all" to="/produtos">
-            <LayoutGrid className="store-nav__all-icon" />
-            Todas as Categorias
-          </Link>
+          <div className="store-nav__menu" ref={menuRef}>
+            <button
+              type="button"
+              className="store-nav__all"
+              aria-expanded={isMenuOpen}
+              aria-controls="store-nav-dropdown"
+              onClick={() => setIsMenuOpen((previous) => !previous)}
+            >
+              {isMenuOpen ? (
+                <X className="store-nav__all-icon" />
+              ) : (
+                <Menu className="store-nav__all-icon" />
+              )}
+              Todas as Categorias
+            </button>
 
-          <ul className="store-nav__list">
-            {CATEGORY_LINKS.map((link) => {
-              const currentPath = `${location.pathname}${location.search}`;
-              const isLinkActive = link.end
-                ? location.pathname === link.to
-                : currentPath === link.to;
+            {isMenuOpen ? (
+              <ul id="store-nav-dropdown" className="store-nav__dropdown">
+                {CATEGORY_LINKS.map((link) => {
+                  const currentPath = `${location.pathname}${location.search}`;
+                  const isLinkActive = link.end
+                    ? location.pathname === link.to
+                    : currentPath === link.to;
 
-              return (
-                <li key={link.to} className="store-nav__item">
-                  <Link
-                    className={classNames(
-                      'store-nav__link',
-                      isLinkActive && 'store-nav__link--active',
-                    )}
-                    to={link.to}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+                  return (
+                    <li key={link.to}>
+                      <Link
+                        className={classNames(
+                          'store-nav__dropdown-link',
+                          isLinkActive && 'store-nav__dropdown-link--active',
+                        )}
+                        to={link.to}
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : null}
+          </div>
         </div>
       </nav>
 

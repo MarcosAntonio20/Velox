@@ -24,6 +24,9 @@
    -------------------------------------------------------------------------- */
 
 .store-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
   background-color: var(--color-surface);
   box-shadow: var(--shadow-sm);
 }
@@ -196,10 +199,13 @@
 }
 
 /* --------------------------------------------------------------------------
-   .store-nav (barra escura de categorias)
+   .store-nav (antiga barra escura de categorias) menu haburguer.
    -------------------------------------------------------------------------- */
 
 .store-nav {
+  position: sticky;
+  top: var(--header-height);
+  z-index: var(--z-sticky);
   background-color: var(--color-dark);
 }
 
@@ -215,10 +221,13 @@
   align-items: center;
   gap: var(--space-2);
   padding: 0 var(--space-5);
+  border: none;
   background-color: var(--color-primary);
+  font-family: inherit;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   color: var(--color-white);
+  cursor: pointer;
   transition: background-color var(--transition-fast);
 }
 
@@ -232,42 +241,47 @@
   height: 18px;
 }
 
-.store-nav__list {
-  display: flex;
-  align-items: stretch;
-  gap: var(--space-1);
-}
-
-.store-nav__item {
+.store-nav__menu {
+  position: relative;
   display: flex;
 }
 
-.store-nav__link {
-  display: inline-flex;
-  align-items: center;
-  padding: 0 var(--space-4);
-  border-bottom: 3px solid transparent;
+.store-nav__dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: var(--z-dropdown);
+  min-width: calc(var(--space-24) * 2.5);
+  margin: 0;
+  padding: var(--space-2) 0;
+  list-style: none;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.store-nav__dropdown-link {
+  display: block;
+  padding: var(--space-3) var(--space-5);
+  border-left: 3px solid transparent;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
-  color: var(--color-white);
+  color: var(--color-text);
   transition:
     background-color var(--transition-fast),
-    border-color var(--transition-fast),
     color var(--transition-fast);
 }
 
-.store-nav__link:hover {
-  background-color: var(--color-darker);
-  color: var(--color-white);
+.store-nav__dropdown-link:hover {
+  background-color: var(--color-neutral-bg);
+  color: var(--color-primary-hover);
 }
 
-.store-nav__link--active {
-  border-bottom-color: var(--color-primary);
-  color: var(--color-primary);
-}
-
-.store-nav__link--active:hover {
-  color: var(--color-primary);
+.store-nav__dropdown-link--active {
+  border-left-color: var(--color-primary);
+  background-color: var(--color-primary-light);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-hover);
 }
 
 /* --------------------------------------------------------------------------
