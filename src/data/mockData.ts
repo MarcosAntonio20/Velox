@@ -17,6 +17,18 @@ import type {
   UserAddress,
 } from '../types';
 
+// Carrega automaticamente todas as imagens da pasta src/assets/images/produtos
+const productImages = import.meta.glob<{ default: string }>(
+  '../assets/images/produtos/*.{png,jpg,jpeg,webp}',
+  { eager: true }
+);
+
+function getProductImage(fileName: string): string {
+  const path = `../assets/images/produtos/${fileName}`;
+  return productImages[path]?.default ?? '';
+}
+
+
 /* ==========================================================================
    Categorias
    ========================================================================== */
@@ -321,10 +333,10 @@ const productsBase: Omit<Product, 'rating' | 'reviewCount'>[] = [
     price: 249.9,
     oldPrice: null,
     stock: 42,
-    imageUrl: '/images/products/mouse-velox-v2-pro.png',
+    imageUrl: getProductImage('new_mouse_v2_pro_1_topo.png'),
     gallery: [
-      '/images/products/mouse-velox-v2-pro.png',
-      '/images/products/mouse-velox-v2-pro-lateral.png',
+      getProductImage('new_mouse_v2_pro_2_angulo.png'),
+      getProductImage('new_mouse_v2_pro_3_lateral.png'),
     ],
     isFeatured: false,
     isActive: true,
@@ -408,10 +420,10 @@ const productsBase: Omit<Product, 'rating' | 'reviewCount'>[] = [
     price: 399.9,
     oldPrice: null,
     stock: 38,
-    imageUrl: '/images/products/teclado-velox-t2-tkl.png',
+    imageUrl: getProductImage('new_teclado_t2_tkl_1_topo.png'),
     gallery: [
-      '/images/products/teclado-velox-t2-tkl.png',
-      '/images/products/teclado-velox-t2-tkl-lateral.png',
+      getProductImage('new_teclado_t2_tkl_2_angulo.png'),
+      getProductImage('new_teclado_t2_tkl_3_verso.png'),
     ],
     isFeatured: false,
     isActive: true,
@@ -451,11 +463,11 @@ const productsBase: Omit<Product, 'rating' | 'reviewCount'>[] = [
     price: 249.9,
     oldPrice: 299.9,
     stock: 72,
-    imageUrl: '/images/products/headset-velox-h1.png',
+    imageUrl: getProductImage('velox_headset_1_frente.png'),
     gallery: [
-      '/images/products/headset-velox-h1.png',
-      '/images/products/headset-velox-h1-lateral.png',
-      '/images/products/headset-velox-h1-microfone.png',
+      getProductImage('velox_headset_1_frente.png'),
+      getProductImage('velox_headset_2_angulo.png'),
+      getProductImage('velox_headset_3_verso.png'),
     ],
     isFeatured: true,
     isActive: true,
@@ -495,10 +507,10 @@ const productsBase: Omit<Product, 'rating' | 'reviewCount'>[] = [
     price: 379.9,
     oldPrice: null,
     stock: 30,
-    imageUrl: '/images/products/headset-velox-h2-wireless.png',
+    imageUrl: getProductImage('new_headset_velox_h2_1_frente.png'),
     gallery: [
-      '/images/products/headset-velox-h2-wireless.png',
-      '/images/products/headset-velox-h2-wireless-lateral.png',
+      getProductImage('new_headset_velox_h2_2_angulo.png'),
+      getProductImage('new_headset_velox_h2_3_verso.png'),
     ],
     isFeatured: false,
     isActive: true,
@@ -583,10 +595,10 @@ const productsBase: Omit<Product, 'rating' | 'reviewCount'>[] = [
     price: 1499.9,
     oldPrice: null,
     stock: 14,
-    imageUrl: '/images/products/monitor-velox-m2.png',
+    imageUrl: getProductImage('monitor_m2_27_1_frente.png'),
     gallery: [
-      '/images/products/monitor-velox-m2.png',
-      '/images/products/monitor-velox-m2-lateral.png',
+      getProductImage('monitor_m2_27_2_angulo.png'),
+      getProductImage('monitor_m2_27_3_verso.png'),
     ],
     isFeatured: false,
     isActive: true,
@@ -627,11 +639,11 @@ const productsBase: Omit<Product, 'rating' | 'reviewCount'>[] = [
     price: 799.9,
     oldPrice: 999.9,
     stock: 18,
-    imageUrl: '/images/products/cadeira-velox-c1.png',
+    imageUrl: getProductImage('velox_cadeira_1_frente.png'),
     gallery: [
-      '/images/products/cadeira-velox-c1.png',
-      '/images/products/cadeira-velox-c1-lateral.png',
-      '/images/products/cadeira-velox-c1-reclinada.png',
+      getProductImage('velox_cadeira_1_frente.png'),
+      getProductImage('velox_cadeira_2_lateral.png'),
+      getProductImage('velox_cadeira_3_verso.png'),
     ],
     isFeatured: true,
     isActive: true,
@@ -671,10 +683,10 @@ const productsBase: Omit<Product, 'rating' | 'reviewCount'>[] = [
     price: 1199.9,
     oldPrice: null,
     stock: 11,
-    imageUrl: '/images/products/cadeira-velox-c2-mesh.png',
+    imageUrl: getProductImage('cadeira_c2_mesh_1_frente.png'),
     gallery: [
-      '/images/products/cadeira-velox-c2-mesh.png',
-      '/images/products/cadeira-velox-c2-mesh-lateral.png',
+      getProductImage('cadeira_c2_mesh_2_lateral.png'),
+      getProductImage('cadeira_c2_mesh_3_verso.png'),
     ],
     isFeatured: false,
     isActive: true,
@@ -758,10 +770,10 @@ const productsBase: Omit<Product, 'rating' | 'reviewCount'>[] = [
     price: 219.9,
     oldPrice: null,
     stock: 55,
-    imageUrl: '/images/products/microfone-velox-mc2-podcast.png',
+    imageUrl: getProductImage('microfone_mc2_1_frente.png'),
     gallery: [
-      '/images/products/microfone-velox-mc2-podcast.png',
-      '/images/products/microfone-velox-mc2-podcast-lateral.png',
+      getProductImage('microfone_mc2_2_angulo.png'),
+      getProductImage('microfone_mc2_3_verso.png'),
     ],
     isFeatured: false,
     isActive: true,
