@@ -32,7 +32,7 @@ const INSTITUTIONAL_LINKS: FooterLink[] = [
   { label: 'Quem somos', to: '/quem-somos' },
   { label: 'Política de privacidade', to: '/politica-de-privacidade' },
   { label: 'Termos de uso', to: '/termos-de-uso' },
-  { label: 'Fale conosco', to: '/fale-conosco' },
+  { label: 'Fale conosco', to: '/trabalhe-conosco' },
 ];
 
 const ACCOUNT_LINKS: FooterLink[] = [
