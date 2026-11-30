@@ -18,6 +18,7 @@ import { MeusPedidos } from './pages/Store/MeusPedidos/meusPedidos';
 import { PaginaDoUsuario } from './pages/Store/PaginaDeUsuario/paginaDoUsuario';
 import { DetalhesPedido } from './pages/Store/DetalhesPedido/detalhesPedido';
 import { QuemSomos } from './pages/Store/quemSomos/quemSomos';
+import { TrabalheConosco } from './pages/Store/trabalheConosco/trabalheConosco';
 
 // Rotas de administrador
 import { AdminLayout } from './layouts/AdminLayout/AdminLayout';
@@ -54,6 +55,7 @@ export function App() {
               <Route path="/minha-conta" element={<PaginaDoUsuario />} />
               <Route path="/minha-conta/pedidos/:id" element={<DetalhesPedido />} />
               <Route path="/quem-somos" element={<QuemSomos />} />
+              <Route path="/trabalhe-conosco" element={<TrabalheConosco />} />
 
               <Route path="/admin/login" element={<AdminLogin />} />
               <Route path="/admin" element={<AdminLayout />}>

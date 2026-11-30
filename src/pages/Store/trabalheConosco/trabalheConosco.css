@@ -1,0 +1,361 @@
+/* ==========================================================================
+   Trabalhe Conosco — bloco .trabalhe-conosco
+   Seções: banner (hero), áreas (opportunities/areas) e formulário (form).
+   Modificadores:
+   - .trabalhe-conosco__area--selected   (área pré-selecionada)
+   - .trabalhe-conosco__alert--success / --danger
+   - .trabalhe-conosco__input--invalid / --select / --textarea / --placeholder
+   - .trabalhe-conosco__file--invalid / .trabalhe-conosco__file-name--selected
+   ========================================================================== */
+
+.trabalhe-conosco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* --------------------------------------------------------------------------
+   Banner
+   -------------------------------------------------------------------------- */
+
+.trabalhe-conosco__hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 200px;
+  padding: 0 var(--space-16);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    90deg,
+    var(--color-dark) 0%,
+    var(--color-dark) 50%,
+    color-mix(in srgb, var(--color-dark), var(--color-white) 25%) 100%
+  );
+}
+
+/* Triângulo verde no canto inferior esquerdo. */
+.trabalhe-conosco__hero-triangle {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 140px;
+  height: 68px;
+  background-color: var(--color-primary);
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+/* Faixa diagonal verde, inclinada como "/". */
+.trabalhe-conosco__hero-stripe {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 79%;
+  width: 16px;
+  background-color: var(--color-primary);
+  transform: skewX(-28deg);
+}
+
+.trabalhe-conosco__hero-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.trabalhe-conosco__hero-title {
+  font-size: calc(var(--font-size-4xl) + var(--space-1));
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-white);
+}
+
+.trabalhe-conosco__hero-subtitle {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Conteúdo em duas colunas
+   -------------------------------------------------------------------------- */
+
+.trabalhe-conosco__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.trabalhe-conosco__opportunities {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.trabalhe-conosco__section-title {
+  align-self: flex-start;
+  padding-left: var(--space-3);
+  border-left: 4px solid var(--color-primary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+
+.trabalhe-conosco__text {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text);
+}
+
+/* --------------------------------------------------------------------------
+   Áreas (grid 3x2)
+   -------------------------------------------------------------------------- */
+
+.trabalhe-conosco__areas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+.trabalhe-conosco__areas-item {
+  display: flex;
+}
+
+/* O seletor com o bloco garante precedência sobre o padding padrão do .section-card. */
+.trabalhe-conosco .trabalhe-conosco__area {
+  flex: 1;
+  padding: 0;
+  border: 2px solid transparent;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-base),
+    transform var(--transition-base);
+}
+
+.trabalhe-conosco .trabalhe-conosco__area:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(calc(var(--space-1) * -1 / 2));
+}
+
+.trabalhe-conosco .trabalhe-conosco__area--selected {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.trabalhe-conosco__area-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  width: 100%;
+  height: 100%;
+  padding: var(--space-6) var(--space-4);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+}
+
+.trabalhe-conosco__area-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-dark);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+.trabalhe-conosco__area-name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+/* --------------------------------------------------------------------------
+   Formulário
+   -------------------------------------------------------------------------- */
+
+.trabalhe-conosco__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.trabalhe-conosco__alert {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+}
+
+.trabalhe-conosco__alert--success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.trabalhe-conosco__alert--danger {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.trabalhe-conosco__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.trabalhe-conosco__label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+
+.trabalhe-conosco__input {
+  width: 100%;
+  height: 34px;
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid
+    color-mix(in srgb, var(--color-text-muted) 55%, var(--color-border));
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.trabalhe-conosco__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.trabalhe-conosco__input:hover {
+  border-color: var(--color-text-muted);
+}
+
+.trabalhe-conosco__input:focus {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-focus);
+  outline: none;
+}
+
+.trabalhe-conosco__input--invalid,
+.trabalhe-conosco__input--invalid:hover,
+.trabalhe-conosco__input--invalid:focus {
+  border-color: var(--color-danger);
+}
+
+.trabalhe-conosco__input--textarea {
+  height: auto;
+  min-height: 90px;
+  padding: var(--space-2) var(--space-3);
+  line-height: var(--line-height-normal);
+  resize: vertical;
+}
+
+.trabalhe-conosco__input--select {
+  padding-right: var(--space-8);
+  appearance: none;
+  cursor: pointer;
+}
+
+.trabalhe-conosco__input--placeholder {
+  color: var(--color-text-muted);
+}
+
+.trabalhe-conosco__select {
+  position: relative;
+  display: flex;
+}
+
+.trabalhe-conosco__select-icon {
+  position: absolute;
+  top: 50%;
+  right: var(--space-3);
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.trabalhe-conosco__error {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-danger);
+}
+
+/* --- Campo de arquivo (input nativo escondido, botão e nome customizados) -- */
+
+.trabalhe-conosco__file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 34px;
+  padding: 0 var(--space-1);
+  border: var(--border-width) solid
+    color-mix(in srgb, var(--color-text-muted) 55%, var(--color-border));
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.trabalhe-conosco__file:hover {
+  border-color: var(--color-text-muted);
+}
+
+.trabalhe-conosco__file--invalid,
+.trabalhe-conosco__file--invalid:hover {
+  border-color: var(--color-danger);
+}
+
+.trabalhe-conosco__file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  clip-path: inset(50%);
+}
+
+.trabalhe-conosco__file-button {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-border);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.trabalhe-conosco__file-input:focus-visible + .trabalhe-conosco__file-button {
+  box-shadow: var(--shadow-focus);
+}
+
+.trabalhe-conosco__file-name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+}
+
+.trabalhe-conosco__file-name--selected {
+  color: var(--color-text);
+}
