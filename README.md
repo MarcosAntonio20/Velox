@@ -74,3 +74,10 @@ A interface foi projetada com foco em **desktop (`container ≤ 1280px`)**, apli
 
 ```text
 [ Páginas & Layouts ] ──▶ [ Contexts (Auth, Cart, Wishlist) ] ──▶ [ Services (Promise<T>) ] ──▶ [ storage.ts / localStorage ]
+
+## Projeto desenvolvido por:
+
+* **Marcos Antonio Alves Borges**
+* **Leonardo Santos Souza**
+* **Guilherme de Jesus Fernandes**
+* **Jhoel Edgar Choquehuanca Calderon**
